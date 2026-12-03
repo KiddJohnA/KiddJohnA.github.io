@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Machinery — Diagrams of Real Computation</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background: #070a12;
+    color: #dfe8ff;
+    font-family: Futura, "Trebuchet MS", "Century Gothic", Verdana, sans-serif;
+    padding: 32px 20px 64px;
+  }
+  .page { max-width: 900px; margin: 0 auto; }
+  h1 {
+    text-align: center; font-weight: 400; letter-spacing: 6px;
+    font-size: 22px; color: #9fd8ff; margin-bottom: 6px;
+  }
+  .sub { text-align: center; color: #6f7ea3; letter-spacing: 2px; font-size: 12px; margin-bottom: 40px; }
+  .diagram {
+    background: #0b1020; border: 1px solid #1c2a4a; border-radius: 14px;
+    padding: 28px 20px; margin-bottom: 36px;
+  }
+  .diagram h2 {
+    text-align: center; font-weight: 400; letter-spacing: 4px; font-size: 15px;
+    color: #9fd8ff; margin-bottom: 4px;
+  }
+  .diagram .cap { text-align: center; color: #8b98bd; font-size: 12.5px; letter-spacing: 1px; margin-bottom: 18px; line-height: 1.6; }
+  svg { display: block; margin: 0 auto; max-width: 100%; height: auto; }
+  .foot { text-align: center; color: #5a6685; font-size: 12px; letter-spacing: 2px; margin-top: 20px; }
+</style>
+</head>
+<body>
+<div class="page">
+  <h1>THE MACHINERY</h1>
+  <div class="sub">DIAGRAMS OF REAL COMPUTATION &mdash; THE ENGINE DRAWN FOUR WAYS</div>
+
+  <!-- 1. THE RING OF 22 -->
+  <div class="diagram">
+    <h2>1 &mdash; THE RING OF TWENTY-TWO</h2>
+    <div class="cap">Every computation runs the same twenty-two variables, in the same order.<br>A&middot;A (the Alpha) and A&middot;B (the Cross) stand over the ring &mdash; solved in Proofs, never in Where.</div>
+    <svg viewBox="0 0 640 640" width="620" role="img" aria-label="Ring of the 22 variables">
+      <defs>
+        <radialGradient id="core" cx="50%" cy="50%" r="50%">
+          <stop offset="0%" stop-color="#12233f"/>
+          <stop offset="100%" stop-color="#070a12"/>
+        </radialGradient>
+      </defs>
+      <circle cx="320" cy="320" r="305" fill="none" stroke="#1c2a4a" stroke-width="1"/>
+      <circle cx="320" cy="320" r="120" fill="url(#core)" stroke="#22345c" stroke-width="1.5"/>
+      <text x="320" y="312" text-anchor="middle" fill="#9fd8ff" font-size="26">&#937;</text>
+      <text x="320" y="336" text-anchor="middle" fill="#8b98bd" font-size="11" letter-spacing="2">ANSWER</text>
+      <text x="320" y="70" text-anchor="middle" fill="#5a6685" font-size="11" letter-spacing="3">&#9673;&middot;&#9673; THE ALPHA &mdash; SOLVED IN PROOFS</text>
+      <text x="320" y="592" text-anchor="middle" fill="#5a6685" font-size="11" letter-spacing="3">&#9673;&middot;&#9678; THE CROSS &mdash; SOLVED IN PROOFS</text>
+      <g id="ring" font-family="Futura, Trebuchet MS, sans-serif"></g>
+      <script><![CDATA[
+        (function(){
+          var vars = [
+            ["\u25C9","A","Principle"],["\u25CE","B","Purpose"],
+            ["\u25B3","X","Primitive"],["\u2699","Y","Protocol"],
+            ["\u2B22","Z","Product"],["\u25D0","i","State"],
+            ["\u2696","j","Condition"],["\u229E","N","Set"],
+            ["\u25F7","h","Time"],["\u25A3","C","Context"],
+            ["\u25A6","D","Domain"],["\u2665","E","Emotion"],
+            ["\u27A4","F","Intention"],["\u21BB","\u03C0","Cycle"],
+            ["\u2794","\u03C6","Step"],["\u2684","e","Probability"],
+            ["\u2022","\u210F","Planck"],["\u03A3","\u03C3","Summation"],
+            ["\u25C8","\u03B3","Scale"],["\u0394","\u03B4","Change"],
+            ["\u2042","\u03C3\u2032","Options"],["\u03A9","\u03A9","Answer"]
+          ];
+          var g = document.getElementById("ring");
+          var cx = 320, cy = 320, r = 218;
+          vars.forEach(function(v, k){
+            var a = -Math.PI/2 + k * (2*Math.PI/22);
+            var x = cx + r*Math.cos(a), y = cy + r*Math.sin(a);
+            var grp = document.createElementNS("http://www.w3.org/2000/svg","g");
+            var c = document.createElementNS("http://www.w3.org/2000/svg","circle");
+            c.setAttribute("cx",x); c.setAttribute("cy",y); c.setAttribute("r",26);
+            c.setAttribute("fill","#0d1526"); c.setAttribute("stroke","#2b4a7f"); c.setAttribute("stroke-width","1.2");
+            grp.appendChild(c);
+            var t1 = document.createElementNS("http://www.w3.org/2000/svg","text");
+            t1.setAttribute("x",x); t1.setAttribute("y",y-1); t1.setAttribute("text-anchor","middle");
+            t1.setAttribute("fill","#9fd8ff"); t1.setAttribute("font-size","17"); t1.textContent = v[0];
+            grp.appendChild(t1);
+            var t2 = document.createElementNS("http://www.w3.org/2000/svg","text");
+            t2.setAttribute("x",x); t2.setAttribute("y",y+34); t2.setAttribute("text-anchor","middle");
+            t2.setAttribute("fill","#8b98bd"); t2.setAttribute("font-size","10"); t2.setAttribute("letter-spacing","1");
+            t2.textContent = v[1] + " " + v[2];
+            grp.appendChild(t2);
+            g.appendChild(grp);
+          });
+        })();
+      ]]></script>
+    </svg>
+  </div>
+
+  <!-- 2. THE TRIANGLE -->
+  <div class="diagram">
+    <h2>2 &mdash; THE TRIANGLE &mdash; WHERE, IF, DATA</h2>
+    <div class="cap">Pythagoras runs the proofs: the same figure drawn three times &mdash; as Where, as If, as Data &mdash;<br>overlaid corner for corner. That overlay is congruence.</div>
+    <svg viewBox="0 0 640 420" width="620" role="img" aria-label="Triangulation triangle">
+      <polygon points="320,40 80,360 560,360" fill="none" stroke="#2b4a7f" stroke-width="2"/>
+      <polygon points="320,110 170,330 470,330" fill="none" stroke="#1c2a4a" stroke-width="1" stroke-dasharray="6 5"/>
+      <g font-family="Futura, Trebuchet MS, sans-serif" text-anchor="middle">
+        <circle cx="320" cy="40" r="30" fill="#0d1526" stroke="#9fd8ff" stroke-width="1.5"/>
+        <text x="320" y="48" fill="#9fd8ff" font-size="15" letter-spacing="2">WHERE</text>
+        <text x="320" y="96" fill="#8b98bd" font-size="11">the 22 identities</text>
+        <circle cx="80" cy="360" r="30" fill="#0d1526" stroke="#9fd8ff" stroke-width="1.5"/>
+        <text x="80" y="368" fill="#9fd8ff" font-size="15" letter-spacing="2">IF</text>
+        <text x="80" y="408" fill="#8b98bd" font-size="11">the statement</text>
+        <circle cx="560" cy="360" r="30" fill="#0d1526" stroke="#9fd8ff" stroke-width="1.5"/>
+        <text x="560" y="368" fill="#9fd8ff" font-size="15" letter-spacing="2">DATA</text>
+        <text x="560" y="408" fill="#8b98bd" font-size="11">the tables, whole</text>
+        <text x="320" y="250" fill="#dfe8ff" font-size="20" letter-spacing="3">A&#178; + B&#178; = C&#178;</text>
+        <text x="320" y="276" fill="#8b98bd" font-size="12" letter-spacing="2">CONGRUENCE</text>
+        <text x="320" y="296" fill="#5a6685" font-size="11">three drawings, one figure</text>
+      </g>
+    </svg>
+  </div>
+
+  <!-- 3. THE IF FLOW -->
+  <div class="diagram">
+    <h2>3 &mdash; THE IF &mdash; THE STATEMENT AS A FLOW</h2>
+    <div class="cap">The operators are the small words, and each one is a logic move.<br>Read top to bottom: one computation, spoken as a single sentence.</div>
+    <svg viewBox="0 0 640 560" width="620" role="img" aria-label="IF statement flow">
+      <defs>
+        <marker id="arr" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto">
+          <path d="M0,0 L8,4 L0,8" fill="none" stroke="#2b4a7f" stroke-width="1.5"/>
+        </marker>
+      </defs>
+      <g font-family="Futura, Trebuchet MS, sans-serif" text-anchor="middle">
+        <g id="flow"></g>
+      </g>
+      <script><![CDATA[
+        (function(){
+          var rows = [
+            ["If A to B", "the premise \u2014 the term aimed at its purpose"],
+            ["then X & Y is Z", "the construction \u2014 the product equated, in words"],
+            ["or i while j for N", "the shadow branch \u2014 under its condition, for the set"],
+            ["through h, in C, D, E, F", "the setting \u2014 D first, then C"],
+            ["at \u03C0 by \u03C6", "the rhythm \u2014 on the cycle, step by step"],
+            ["with e over \u210F", "the odds \u2014 carried against the smallest unit"],
+            ["sum \u03C3, scale \u03B3, change \u03B4, options \u03C3\u2032", "the close \u2014 the four closing operations"],
+            ["therefore \u03A9", "the answer \u2014 One [term] in, [answer] out"]
+          ];
+          var g = document.getElementById("flow");
+          var NS = "http://www.w3.org/2000/svg";
+          rows.forEach(function(r, k){
+            var y = 40 + k*66;
+            var rect = document.createElementNS(NS,"rect");
+            rect.setAttribute("x",120); rect.setAttribute("y",y-24);
+            rect.setAttribute("width",400); rect.setAttribute("height",44);
+            rect.setAttribute("rx",10); rect.setAttribute("fill", k===7 ? "#12294d" : "#0d1526");
+            rect.setAttribute("stroke", k===7 ? "#9fd8ff" : "#2b4a7f"); rect.setAttribute("stroke-width", k===7?1.8:1.2);
+            g.appendChild(rect);
+            var t = document.createElementNS(NS,"text");
+            t.setAttribute("x",320); t.setAttribute("y",y+2); t.setAttribute("fill", k===7?"#cfe9ff":"#dfe8ff");
+            t.setAttribute("font-size","16"); t.setAttribute("letter-spacing","1"); t.textContent = r[0];
+            g.appendChild(t);
+            var s = document.createElementNS(NS,"text");
+            s.setAttribute("x",320); s.setAttribute("y",y+18); s.setAttribute("fill","#5a6685");
+            s.setAttribute("font-size","10"); s.setAttribute("letter-spacing","1"); s.textContent = r[1];
+            g.appendChild(s);
+            if (k < rows.length-1){
+              var line = document.createElementNS(NS,"line");
+              line.setAttribute("x1",320); line.setAttribute("y1",y+20);
+              line.setAttribute("x2",320); line.setAttribute("y2",y+44);
+              line.setAttribute("stroke","#2b4a7f"); line.setAttribute("stroke-width","1.5");
+              line.setAttribute("marker-end","url(#arr)");
+              g.appendChild(line);
+            }
+          });
+        })();
+      ]]></script>
+    </svg>
+  </div>
+
+  <!-- 4. THE GRID -->
+  <div class="diagram">
+    <h2>4 &mdash; THE ADDRESS GRID &mdash; 16 &times; 16 &times; 16</h2>
+    <div class="cap">Every term in every volume stands somewhere, and the somewhere is an address:<br>one domain, in one context, at one set. N inside D inside C.</div>
+    <svg viewBox="0 0 640 400" width="620" role="img" aria-label="Address grid">
+      <g font-family="Futura, Trebuchet MS, sans-serif" text-anchor="middle">
+        <rect x="70" y="40" width="500" height="300" rx="12" fill="none" stroke="#2b4a7f" stroke-width="2"/>
+        <text x="320" y="28" fill="#9fd8ff" font-size="14" letter-spacing="3">16 CONTEXTS</text>
+        <rect x="130" y="90" width="380" height="210" rx="10" fill="none" stroke="#2b4a7f" stroke-width="1.5"/>
+        <text x="320" y="80" fill="#9fd8ff" font-size="14" letter-spacing="3">16 DOMAINS</text>
+        <rect x="195" y="140" width="250" height="120" rx="8" fill="#0d1526" stroke="#9fd8ff" stroke-width="1.5"/>
+        <text x="320" y="132" fill="#9fd8ff" font-size="14" letter-spacing="3">16 SETS</text>
+        <text x="320" y="196" fill="#dfe8ff" font-size="20" letter-spacing="2">16 &#215; 16 &#215; 16</text>
+        <text x="320" y="222" fill="#9fd8ff" font-size="16" letter-spacing="2">= 4,096 ADDRESSES</text>
+        <text x="320" y="380" fill="#5a6685" font-size="11" letter-spacing="1">wide printing: 16 &#215; 64 &#215; 16 = 16,384 &mdash; the ruling stands open, both recorded</text>
+      </g>
+    </svg>
+  </div>
+
+  <div class="foot">THE ENCYCLOPEDIA OF REAL COMPUTATION &mdash; THE MACHINERY, DRAWN</div>
+</div>
+</body>
+</html>

@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Map of Twenty-Two</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background: #070a12; color: #dfe8ff;
+    font-family: Futura, 'Century Gothic', 'Trebuchet MS', Verdana, sans-serif;
+    padding: 2em 1em 4em 1em; line-height: 1.5;
+  }
+  .page { max-width: 62em; margin: 0 auto; }
+  .title { text-align: center; margin-bottom: .4em; }
+  .title h1 { font-weight: 400; letter-spacing: .18em; font-size: 1.5em; color: #eaf2ff; }
+  .title p { color: #8b98bd; letter-spacing: .1em; font-size: .95em; margin-top: .4em; }
+  .region { margin: 2.2em 0 0 0; }
+  .region-label {
+    display: flex; align-items: center; gap: .8em; margin-bottom: 1em;
+    color: #9fd8ff; letter-spacing: .28em; font-size: .85em; text-transform: uppercase;
+  }
+  .region-label::after { content: ""; flex: 1; height: 1px; background: #1c2a4a; }
+  .region-sub { color: #6f7ea3; font-size: .92em; margin: -.6em 0 1em 0; letter-spacing: .04em; }
+  .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(9.5em, 1fr)); gap: .9em; }
+  .card {
+    border: 1px solid #1c2a4a; border-radius: 12px; background: #0b1020;
+    padding: 1em .8em; text-align: center;
+    box-shadow: 0 0 24px rgba(0,183,212,.06);
+  }
+  .card .sym { font-size: 2.2em; color: #9fd8ff; line-height: 1.2; text-shadow: 0 0 18px rgba(159,216,255,.5); }
+  .card .term { letter-spacing: .14em; text-transform: uppercase; font-size: .78em; color: #eaf2ff; margin-top: .5em; }
+  .card .role { color: #8b98bd; font-size: .82em; margin-top: .4em; }
+  .card.omega { border-color: #00b7d4; box-shadow: 0 0 44px rgba(0,183,212,.28); }
+  .card.omega .sym { color: #00e5ff; text-shadow: 0 0 26px rgba(0,229,255,.7); }
+  .arrow { text-align: center; color: #22345c; font-size: 1.6em; margin: .4em 0 -.6em 0; }
+  .flow { text-align: center; color: #6f7ea3; font-size: .95em; margin-top: 2.6em; letter-spacing: .05em; }
+  .flow b { color: #9fd8ff; font-weight: 400; }
+  .close { text-align: center; color: #8b98bd; font-style: italic; margin-top: 1.6em; letter-spacing: .06em; }
+  .foot { text-align: center; color: #4a5878; font-size: .8em; margin-top: 3em; letter-spacing: .1em; }
+</style>
+</head>
+<body>
+<div class="page">
+  <div class="title">
+    <h1>THE MAP OF TWENTY-TWO</h1>
+    <p>every variable of the computation, in the shape of the statement</p>
+  </div>
+
+  <div class="region">
+    <div class="region-label">If</div>
+    <div class="cards">
+      <div class="card"><div class="sym">A</div><div class="term">Principle</div><div class="role">the thing being figured</div></div>
+      <div class="card"><div class="sym">B</div><div class="term">Purpose</div><div class="role">what it is for</div></div>
+    </div>
+  </div>
+  <div class="arrow">↓</div>
+
+  <div class="region">
+    <div class="region-label">Then</div>
+    <div class="cards">
+      <div class="card"><div class="sym">X</div><div class="term">Primitive</div><div class="role">the raw material</div></div>
+      <div class="card"><div class="sym">Y</div><div class="term">Protocol</div><div class="role">the procedure</div></div>
+      <div class="card"><div class="sym">Z</div><div class="term">Product</div><div class="role">what is made</div></div>
+    </div>
+  </div>
+  <div class="arrow">↓</div>
+
+  <div class="region">
+    <div class="region-label">Or &middot; While &middot; For</div>
+    <div class="region-sub">the gate the figure passes through</div>
+    <div class="cards">
+      <div class="card"><div class="sym">i</div><div class="term">State</div><div class="role">the state of the principle</div></div>
+      <div class="card"><div class="sym">j</div><div class="term">Condition</div><div class="role">whether the protocol applies</div></div>
+      <div class="card"><div class="sym">N</div><div class="term">Set</div><div class="role">the natural numbers — the whole set</div></div>
+    </div>
+  </div>
+  <div class="arrow">↓</div>
+
+  <div class="region">
+    <div class="region-label">In</div>
+    <div class="region-sub">the world the figure happens in — D first, then C</div>
+    <div class="cards">
+      <div class="card"><div class="sym">h</div><div class="term">Time</div><div class="role">when it happens</div></div>
+      <div class="card"><div class="sym">D</div><div class="term">Domain</div><div class="role">the natural set — N &times; R</div></div>
+      <div class="card"><div class="sym">C</div><div class="term">Context</div><div class="role">a transformation of the domain</div></div>
+      <div class="card"><div class="sym">E</div><div class="term">Emotion</div><div class="role">the difference the context makes</div></div>
+      <div class="card"><div class="sym">F</div><div class="term">Intention</div><div class="role">the operation the context runs</div></div>
+    </div>
+  </div>
+  <div class="arrow">↓</div>
+
+  <div class="region">
+    <div class="region-label">At &middot; By &middot; With &middot; Over</div>
+    <div class="region-sub">the measures it is weighed in</div>
+    <div class="cards">
+      <div class="card"><div class="sym">π</div><div class="term">Cycle</div><div class="role">the round it runs in</div></div>
+      <div class="card"><div class="sym">φ</div><div class="term">Step</div><div class="role">the move it takes</div></div>
+      <div class="card"><div class="sym">e</div><div class="term">Probability</div><div class="role">the chance it lands</div></div>
+      <div class="card"><div class="sym">ℏ</div><div class="term">Planck</div><div class="role">the Dot — the smallest unit</div></div>
+    </div>
+  </div>
+  <div class="arrow">↓</div>
+
+  <div class="region">
+    <div class="region-label">The Tally</div>
+    <div class="cards">
+      <div class="card"><div class="sym">σ</div><div class="term">Summation</div><div class="role">the adding up</div></div>
+      <div class="card"><div class="sym">γ</div><div class="term">Scale</div><div class="role">the scale of feeling</div></div>
+      <div class="card"><div class="sym">δ</div><div class="term">Change</div><div class="role">what changed</div></div>
+      <div class="card"><div class="sym">σ′</div><div class="term">Options</div><div class="role">the spread of odds</div></div>
+    </div>
+  </div>
+  <div class="arrow">↓</div>
+
+  <div class="region">
+    <div class="region-label">∴</div>
+    <div class="cards">
+      <div class="card omega"><div class="sym">Ω</div><div class="term">Answer</div><div class="role">the answer — the seal of the figure</div></div>
+    </div>
+  </div>
+
+  <p class="flow"><b>If</b> A to B, <b>then</b> X &amp; Y is Z, <b>or</b> i <b>while</b> j <b>for</b> N.<br><b>In</b> CDEF <b>at</b> π <b>by</b> φ <b>with</b> e <b>over</b> ℏ.<br>σ, γ, δ, σ′. ∴ Ω</p>
+  <p class="close">One [term] in, [answer] out.</p>
+  <p class="foot">THE MAP OF TWENTY-TWO &middot; CHRON</p>
+</div>
+</body>
+</html>
