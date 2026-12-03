@@ -4,6 +4,16 @@ WORDMATHS — Real Computation as real code.
 
 The 22 variables, all possible operators, the grammar:
 words in, symbols through, values out. Runnable.
+
+Canon, as figured: the statement prints "If A to B"; "Given" is the
+where-block, which prints first. N is the natural numbers, running on.
+R is the real output, the elements of Omega. A figure runs six sections —
+Given, Where, If, Data, Proofs, Essay — Data before Proofs, D (N x R)
+before C. The parenthetical (i), (j) is not read aloud; "or" is the
+dependencies for iterating the function over the set, balanced
+(i or j) x B toward the purpose, so Omega resolves non-negative.
+The Laws Layer is appended to the model, not a replacement; see
+MODEL_REQUEST.md.
 """
 
 import math
@@ -96,47 +106,46 @@ def describe_operators():
 
 # =====================================================================
 # THE GRAMMAR — the word operators.
-# "Given A to B, then X & Y is Z, or i while j for N."
+# The statement prints: "If A to B, then X & Y is Z, or (i) while (j) for N."
+# "Given" is the where-block, which prints first. The parenthetical —
+# (i) and (j) — is not read aloud: in the head, imaginary and creative,
+# like a balance in a spreadsheet. (i or j) x B balances toward the
+# purpose, so the answer resolves non-negative. "Or" is not else: it is
+# the dependencies for iterating the function over the set.
 # =====================================================================
 
 def given(a, b):
+    """The where-block. Prints first: 'Given A to B'."""
     return f"Given {a} to {b}"
 
 def then(x, y, z):
     return f"then {x} & {y} is {z}"
 
 def or_while_for(i, j, n):
-    return f"or {i} while {j} for {n}"
+    """The dependencies, parenthesized: not read aloud."""
+    return f"or ({i}) while ({j}) for {n}"
 
 def intelligent_statement(a, b, x, y, z, i, j, n):
-    return f"{given(a, b)}, {then(x, y, z)}, {or_while_for(i, j, n)}."
+    return f"If {a} to {b}, {then(x, y, z)}, {or_while_for(i, j, n)}."
 
 # =====================================================================
-# THE BRANCH — IF / THEN / ELSE, in the model's own words.
-# Given = IF, then = THEN, or = ELSE. Chain another 'or' for ELIF.
-# (Python knows 3: if, elif, else. 'then' lives in BASIC/Lua.)
+# THE STATEMENT PARTS — opening, consequence, dependencies.
+# "Or" is not else. The "or (i) while (j) for N" part is the
+# dependencies for iterating the function over the set, balanced by B
+# toward the purpose. The parenthetical is silent: not read aloud.
 # =====================================================================
 
 def given_if(a, b):
-    """IF — 'Given A to B'. Opens the branch."""
+    """The opening — 'If A to B'."""
     return ('if', a, b)
 
 def then_do(x, y, z):
-    """THEN — 'then X & Y is Z'. The consequence."""
+    """The consequence — 'then X & Y is Z'."""
     return ('then', x, y, z)
 
-def or_else(i, j, n):
-    """ELSE — 'or i while j for N'. The other branch. Chain another or for ELIF."""
-    return ('else', i, j, n)
-
-def run_branch(condition, then_val, *elif_pairs, else_val=None):
-    """Run a real branch: IF condition THEN then_val, ELIF (cond, val)... ELSE else_val."""
-    if condition:
-        return then_val
-    for cond, val in elif_pairs:
-        if cond:
-            return val
-    return else_val
+def or_dependencies(i, j, n):
+    """The dependencies — 'or (i) while (j) for N'."""
+    return ('or', i, j, n)
 
 # =====================================================================
 # THE 22 VARIABLES — figure any topic.
@@ -239,6 +248,7 @@ def figure(W, roles=(1.0,), f_val=1.0, f0=0.0):
     """Run the whole model on a topic. Returns (values, sentences)."""
     R, S = {}, {}
 
+    # The head of the naturals, shown for the demo: N runs on, 1, 2, 3, ...
     N = [1, 2, 3]
     R['N'] = N
     R['A'] = 1
@@ -292,7 +302,7 @@ def figure(W, roles=(1.0,), f_val=1.0, f0=0.0):
     S['j'] = (f"Given {W['i']} to {W['j']}, then the root of negative n is the Condition: "
               f"j = √(−n) — in values, j = ±n and j² = −n; "
               f"or {W['i']} while {W['N']} for the condition. ∴ Ω = j.")
-    S['N'] = (f"Given the {W['N']}, then one-two-three gathered is the Set: N = {N} — "
+    S['N'] = (f"Given the {W['N']}, then one-two-three gathered is the Set: N = 1, 2, 3, ... — the natural numbers, running on; "
               f"in values, the reading σ(N) = {v['sigma_reading']} and the tally ΣN = {v['sigma_tally']}; "
               f"or the reading while {W['N']} for one. ∴ Ω = N.")
     S['h'] = (f"Given the Quantum to {W['h']}, then two-pi times the quantum is {W['h']}: "
@@ -463,7 +473,7 @@ Algorithm:
   {X} → ?, then {A} × N =
   or 1 while {Nw} for {X}
 
-∴  {X} = {{1,2,3}}   ✓
+∴  {X} = {1, 2, 3, ...}   ✓
 
 Ω = {X} — the omega is the primitive."""),
 (v:='Y', f"""Given: {{{B}, {X}, {Y}, f}}
@@ -479,7 +489,7 @@ Algorithm:
   {Y} → ?, then f({X}) =
   or {X} while {B} for f({X})
 
-∴  f = 1,   {Y} = {{1,2,3}}   ✓
+∴  f = 1,   {Y} = {1, 2, 3, ...}   ✓
 
 Ω = {Y} — the omega is the protocol."""),
 (v:='Z', f"""Given: {{{X}, {Y}, {Z}}}
@@ -533,14 +543,14 @@ Algorithm:
 (v:='N', f"""Given: {{{Nw}}}
 
 Where:  {Nw} → ?
-then:   {{1,2,3}} → {Nw} =
+then:   {1, 2, 3, ...} → {Nw} =
 or:     σ while {Nw} for +1
 
 in:     σ({Nw}) = +1  ∧  Σ{Nw} = 6    (gathered)
 at:     by collection, over read
 
 Algorithm:
-  {Nw} → ?, then {{1,2,3}} =
+  {Nw} → ?, then {1, 2, 3, ...} =
   or σ while {Nw} for the reading
 
 ∴  σ({Nw}) = +1 (reading) ✓,   Σ{Nw} = 6 (tally) ✓
