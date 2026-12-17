@@ -13,26 +13,26 @@
     <style>
       :root {
         color-scheme: dark;
-        --ink: #0a0908;
-        --ink-2: #12100d;
-        --panel: #171410;
-        --line: #2b2519;
-        --line-soft: #211c13;
-        --paper: #f2ead9;
-        --paper-dim: #b7ac93;
-        --paper-faint: #8a8069;
-        --gold: #d9a441;
-        --gold-bright: #f0bc55;
-        --gold-deep: #9c742a;
-        --radius: 6px;
+        --ink: #050914;
+        --ink-2: #0a1226;
+        --panel: #0d1833;
+        --line: #26406e;
+        --line-soft: #182c52;
+        --paper: #f7f3e8;
+        --paper-dim: #c2cde4;
+        --paper-faint: #93a5c4;
+        --gold: #22d3ee;
+        --gold-bright: #67e8f9;
+        --gold-deep: #7c3aed;
+        --radius: 12px;
       }
       * { box-sizing: border-box; }
       html { scroll-behavior: smooth; }
       body {
         margin: 0;
-        background: var(--ink);
+        background: radial-gradient(1100px 700px at 85% -10%, rgba(124, 58, 237, 0.24), transparent 60%), radial-gradient(900px 600px at 8% 0%, rgba(34, 211, 238, 0.16), transparent 55%), var(--ink);
         color: var(--paper);
-        font-family: "Source Serif 4", Georgia, serif;
+        font-family: "Jost", Futura, "Century Gothic", "Avenir Next", sans-serif;
         font-size: 18px;
         line-height: 1.6;
         -webkit-font-smoothing: antialiased;
@@ -48,7 +48,7 @@
       /* ---------- top bar ---------- */
       .topbar {
         position: sticky; top: 0; z-index: 20;
-        background: rgba(10, 9, 8, 0.88);
+        background: rgba(5, 9, 20, 0.88);
         backdrop-filter: blur(10px);
         border-bottom: 1px solid var(--line-soft);
       }
@@ -85,7 +85,7 @@
       }
       .hero-shade {
         position: absolute; inset: 0;
-        background: linear-gradient(90deg, rgba(10,9,8,0.97) 22%, rgba(10,9,8,0.82) 48%, rgba(10,9,8,0.18) 78%, rgba(10,9,8,0.05) 100%);
+        background: linear-gradient(90deg, rgba(5,9,20,0.97) 22%, rgba(5,9,20,0.82) 48%, rgba(5,9,20,0.18) 78%, rgba(5,9,20,0.05) 100%);
       }
       .hero-in {
         position: relative; z-index: 1;
@@ -114,11 +114,11 @@
         letter-spacing: 0.1em; text-transform: uppercase; text-decoration: none;
         padding: 13px 24px; border-radius: var(--radius);
         border: 1px solid var(--gold-deep);
-        color: var(--gold-bright); background: rgba(217,164,65,0.07);
+        color: var(--gold-bright); background: rgba(34,211,238,0.07);
         transition: background 0.15s ease, color 0.15s ease;
       }
       .btn:hover { background: var(--gold); color: var(--ink); }
-      .btn.solid { background: var(--gold); color: var(--ink); border-color: var(--gold); }
+      .btn.solid { background: var(--gold); color: var(--ink); border-color: var(--gold); box-shadow: 0 0 24px rgba(34,211,238,0.35); }
       .btn.solid:hover { background: var(--gold-bright); }
 
       /* ---------- sections ---------- */
@@ -179,7 +179,7 @@
       /* statement card */
       .statement {
         margin-top: 26px; border: 1px solid var(--gold-deep);
-        background: linear-gradient(160deg, #1a1509, var(--ink-2) 55%);
+        background: linear-gradient(160deg, #0d1833, var(--ink-2) 55%);
         border-radius: var(--radius); padding: 24px 26px;
       }
       .statement .s-label {
@@ -264,7 +264,7 @@
       /* contact */
       .contact-band {
         border: 1px solid var(--gold-deep); border-radius: var(--radius);
-        background: linear-gradient(150deg, #1c1608, var(--ink-2) 60%);
+        background: linear-gradient(150deg, #171038, var(--ink-2) 60%);
         padding: 52px 48px; text-align: left;
         display: grid; grid-template-columns: 1.2fr 1fr; gap: 40px; align-items: center;
       }
@@ -311,7 +311,7 @@
         .walls { grid-template-columns: 1fr; }
         .wall + .wall { border-left: none; border-top: 1px solid var(--line); }
         .hero-in { padding: 72px 0 64px; }
-        .hero-shade { background: linear-gradient(180deg, rgba(10,9,8,0.96) 25%, rgba(10,9,8,0.88) 62%, rgba(10,9,8,0.72) 100%); }
+        .hero-shade { background: linear-gradient(180deg, rgba(5,9,20,0.96) 25%, rgba(5,9,20,0.88) 62%, rgba(5,9,20,0.72) 100%); }
         .hero img { object-position: 60% 50%; }
         section { padding: 60px 0; }
         .topnav { gap: 18px; font-size: 12.5px; }
