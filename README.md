@@ -30,5 +30,3 @@ python3 wordmaths_request.py --demo
 Jack Kidd, Founder — kiddjohna@gmail.com · Warsaw, Indiana
 
 *© 2026 Jack Kidd / Chron. All rights reserved. The Wordmaths model and the
-
-...[truncated 63 chars]
